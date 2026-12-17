@@ -1,0 +1,9 @@
+fastapi>=0.115,<1
+httpx>=0.28,<1
+ipywidgets>=8,<9
+numpy>=1.26,<3
+packaging>=24,<27
+psutil>=6,<8
+pytest>=8,<10
+requests>=2.32,<3
+torch>=2.5,<3

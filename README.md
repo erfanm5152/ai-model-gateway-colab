@@ -1,0 +1,82 @@
+# AI Model Gateway for Colab
+
+Run configured inference backends in a Colab session, send requests through one local gateway, and inspect service health, traffic, latency, and hardware usage from a single dashboard. A FastAPI router selects the configured upstream by route and model alias. Nginx provides the gateway port and optional API-key checks. The notebook includes a configuration panel and keeps the Persian dashboard translation available alongside the default English interface.
+
+[Project page](https://erfanm5152.github.io/ai-model-gateway/) · [Open in Colab](https://colab.research.google.com/drive/1ob_pQcMnr0ROxfkxtIMyIdLP2lmWbdNK)
+
+![Gateway request flow and local monitor architecture](docs/images/gateway-architecture.png)
+
+## Start with a local test
+
+From a clean Python environment, run the same router and configuration checks used during review. The tests use controlled upstream responses and do not require a GPU, third-party credentials, or a tunnel.
+
+    python -m pip install -r requirements-dev.txt
+    python -m pytest -q
+
+Use the checked-in notebook as the runnable project. Tests load its embedded FastAPI applications directly so changes to the notebook and the exercised code stay in sync.
+
+## Run in Google Colab
+
+1. Open the notebook, choose a GPU runtime for vLLM, and run **Configure the gateway**. The sample preset starts a single dense embedding model. Other backend and model presets remain available in the configuration panel.
+2. Validate and apply the configuration, then run the dependency and service cells in order. Backend setup cells report when their backend is disabled. Runtime downloads depend on the models and packages you enable.
+3. Run the model router, monitor, and Nginx setup cells. The default gateway listens on the Colab runtime at **127.0.0.1:9000**. Addresses on the Colab runtime's loopback are used from notebook cells in that runtime.
+4. Start with the gateway health check and the per-provider model list. The final notebook section prints the available paths and distinguishes application gateway access from dashboard access.
+
+The notebook is intended for disposable Colab runtimes. It installs system dependencies and configures Nginx inside that runtime. The model router and monitor bind to loopback. Use a dedicated environment for a long-lived service.
+
+### Try a real request
+
+With the default embedding preset enabled and the gateway started, run the following inside the notebook runtime. The vector values depend on the loaded model. The example prints the model identifier and vector shape rather than a full vector.
+
+    import requests
+
+    base_url = "http://127.0.0.1:9000"
+    headers = build_gateway_headers()
+    response = requests.post(
+        f"{base_url}/vllm/embedding/v1/embeddings",
+        headers=headers,
+        json={"model": "bge-m3", "input": ["An example sentence for the gateway."]},
+        timeout=60,
+    )
+    response.raise_for_status()
+    data = response.json()
+    print(data["model"], len(data["data"]), len(data["data"][0]["embedding"]))
+
+## Backend capabilities
+
+Capabilities depend on the active model preset and upstream implementation. The routes below describe what the notebook configures, with separate model IDs for different roles.
+
+| Backend | Gateway route family | Configured roles and request styles | Check readiness |
+| --- | --- | --- | --- |
+| vLLM | /vllm/ and /vllm/{role}/ | OpenAI-style chat and chat SSE when a chat model is enabled, dense and sparse embeddings, and score or rerank routes for matching models | /health on the upstream, or the gateway route's model list |
+| LM Studio | /lms/ | OpenAI-style model list, chat, and embeddings for configured GGUF models | /v1/models on the upstream |
+| Ollama | /ollama/ | Native chat, generate, embeddings and model discovery, plus OpenAI-compatible endpoints exposed by that upstream | /api/tags on the upstream |
+| Hugging Face Transformers | /hf/ | Model list, dense embeddings and reranking through the notebook's FastAPI adapter | /health on the upstream |
+
+The health-check paths in the last column are upstream endpoints. Use the port and startup output printed by the notebook for the active runtime.
+
+## Router behavior
+
+| Situation | Result |
+| --- | --- |
+| Unknown gateway route | HTTP 404 |
+| Model missing on a shared route with multiple upstream choices, or an unknown model on that route | HTTP 400 with an explanatory error |
+| Upstream fails to connect or produces an invalid or broken response before streaming starts | HTTP 502 |
+| Upstream times out before response bytes are forwarded | HTTP 504 |
+| Upstream stream fails after its status and first bytes were sent | The client sees an interrupted stream |
+| Upstream returns its own error response | The gateway preserves the upstream status |
+| Requested streaming response is available | The router forwards the stream and keeps one request ID across the request |
+
+The regression tests use in-process provider doubles for all four route families and cover buffered replies, response encoding, SSE, unknown models, unavailable providers, and timeouts. They exercise HTTP transport and routing. Live model support depends on the provider version, model configuration, and runtime hardware.
+
+## Authentication, secrets, and the monitor
+
+- The shared notebook ships with empty outputs and with no serialized widget state. Keep runtime values in Colab Secrets or environment variables. Set MODEL_GATEWAY_API_KEY for your client key and CLOUDFLARE_TUNNEL_TOKEN only when you explicitly configure a named tunnel. The configuration panel reads those values inside the kernel.
+- External ingress is disabled by default. The optional tunnel requires gateway API-key authentication. Keep the application monitor on its local port when a tunnel is enabled. Use placeholder hosts and credentials in docs and screenshots.
+- The monitoring service tracks health, request counts, error codes and latency percentiles. It can keep local SQLite history and renders metrics through a React dashboard with Server-Sent Events. This history belongs in the runtime. A completed router request's duration and a streaming client's time to first content measure different intervals.
+
+## Results and next steps
+
+Use the same prompt, warmed model, client settings, model ID, backend version, and hardware to compare real providers. For streaming chat, record time to first visible content, end-to-end duration, generated-token throughput when token counts are available, and the request error rate. For embedding and reranking, compare latency and items per second separately.
+
+The current priority is to extend the live test matrix across Colab runtimes, then compare real providers under the same workload. Keep repeatable release measurements with their model, backend, and runtime metadata.
