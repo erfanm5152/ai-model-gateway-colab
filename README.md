@@ -75,6 +75,10 @@ The regression tests use in-process provider doubles for all four route families
 - External ingress is disabled by default. The optional tunnel requires gateway API-key authentication. Keep the application monitor on its local port when a tunnel is enabled. Use placeholder hosts and credentials in docs and screenshots.
 - The monitoring service tracks health, request counts, error codes and latency percentiles. It can keep local SQLite history and renders metrics through a React dashboard with Server-Sent Events. This history belongs in the runtime. A completed router request's duration and a streaming client's time to first content measure different intervals.
 
+## CPU model integration check
+
+The actual embedded Hugging Face service ran with Transformers 5.4.0 and PyTorch 2.9.0 on CPU. A seeded, one-layer BERT fixture with 24 dimensions returned normalized vectors and passed health, model listing, float and Base64 embedding, unknown-model, and invalid-input checks. The weights are random. This validates the service and tensor handling with a reproducible fixture.
+
 ## Measured loopback benchmark
 
 The benchmark sent a fixed invented prompt through real loopback HTTP, comparing a direct SSE fixture with the same fixture through the notebook's FastAPI router. Each path used 5 warm-up and 30 measured serial requests on an Intel Core i5-10210U on Windows. Both paths completed 30/30 requests.
