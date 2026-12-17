@@ -77,7 +77,9 @@ The regression tests use in-process provider doubles for all four route families
 
 ## CPU model integration check
 
-The actual embedded Hugging Face service ran with Transformers 5.4.0 and PyTorch 2.9.0 on CPU. A seeded, one-layer BERT fixture with 24 dimensions returned normalized vectors and passed health, model listing, float and Base64 embedding, unknown-model, and invalid-input checks. The weights are random. This validates the service and tensor handling with a reproducible fixture.
+The actual embedded Hugging Face service ran with Transformers 5.4.0 and PyTorch 2.9.0 on CPU. A seeded, one-layer BERT fixture with 24 dimensions returned normalized vectors and passed health, model listing, float and Base64 embedding, unknown-model, and invalid-input checks. The weights are random. This validates the service and tensor handling with a reproducible fixture. [Reproduce the CPU integration check](benchmarks/hf-cpu/README.md).
+
+![Cold and warm latency for the local BERT fixture](benchmarks/hf-cpu/hf-cpu-smoke.png)
 
 ## Measured loopback benchmark
 

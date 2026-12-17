@@ -1,0 +1,27 @@
+{
+  "model": "Local random-weight BERT fixture (seed 2718)",
+  "hardware": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "pytorch": "2.9.0+cpu",
+  "transformers": "5.4.0",
+  "device": "CPU",
+  "float_format": "float32",
+  "thread_count": 2,
+  "transport": "FastAPI TestClient, local in-process",
+  "batch_texts": 2,
+  "embedding_dimensions": 24,
+  "normalized_vector_norms": [
+    1.0,
+    1.0
+  ],
+  "prompt_tokens": 15,
+  "base64_bytes_at_16_dimensions": 64,
+  "cold_request_ms": 771.89,
+  "warm_request_count": 15,
+  "warm_request_median_ms": 5.11,
+  "warm_request_p95_ms": 5.71,
+  "negative_checks": {
+    "unknown_model": 404,
+    "wrong_role": 400,
+    "invalid_input": 400
+  }
+}
