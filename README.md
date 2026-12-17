@@ -72,7 +72,7 @@ The regression tests use in-process provider doubles for all four route families
 ## Authentication, secrets, and the monitor
 
 - The shared notebook ships with empty outputs and with no serialized widget state. Keep runtime values in Colab Secrets or environment variables. Set MODEL_GATEWAY_API_KEY for your client key and CLOUDFLARE_TUNNEL_TOKEN only when you explicitly configure a named tunnel. The configuration panel reads those values inside the kernel.
-- External ingress is disabled by default. The optional tunnel requires gateway API-key authentication. Keep the application monitor on its local port when a tunnel is enabled. Use placeholder hosts and credentials in docs and screenshots.
+- External ingress is disabled by default. The optional tunnel requires gateway API-key authentication. Nginx removes the gateway API-key header before forwarding a model request. Keep the application monitor on its local port when a tunnel is enabled. Use placeholder hosts and credentials in docs and screenshots.
 - The monitoring service tracks health, request counts, error codes and latency percentiles. It can keep local SQLite history and renders metrics through a React dashboard with Server-Sent Events. This history belongs in the runtime. A completed router request's duration and a streaming client's time to first content measure different intervals.
 
 ## CPU model integration check

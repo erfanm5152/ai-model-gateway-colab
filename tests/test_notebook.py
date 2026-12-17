@@ -134,6 +134,7 @@ def test_authenticated_nginx_configuration_is_not_printed(configuration, tmp_pat
     assert "location ^~ /vllm/embedding/" in content
     assert "unit-test-key-not-a-secret" in content
     assert "location ^~ /monitor/" not in content
+    assert 'proxy_set_header X-API-Key "";' in content
     assert "unit-test-key-not-a-secret" not in capsys.readouterr().out
 
 
