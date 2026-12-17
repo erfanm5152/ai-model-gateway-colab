@@ -75,7 +75,20 @@ The regression tests use in-process provider doubles for all four route families
 - External ingress is disabled by default. The optional tunnel requires gateway API-key authentication. Keep the application monitor on its local port when a tunnel is enabled. Use placeholder hosts and credentials in docs and screenshots.
 - The monitoring service tracks health, request counts, error codes and latency percentiles. It can keep local SQLite history and renders metrics through a React dashboard with Server-Sent Events. This history belongs in the runtime. A completed router request's duration and a streaming client's time to first content measure different intervals.
 
-## Results and next steps
+## Measured loopback benchmark
+
+The benchmark sent a fixed invented prompt through real loopback HTTP, comparing a direct SSE fixture with the same fixture through the notebook's FastAPI router. Each path used 5 warm-up and 30 measured serial requests on an Intel Core i5-10210U on Windows. Both paths completed 30/30 requests.
+
+| Path | First visible text, median / p95 | End-to-end, median / p95 | Median content chunks/s |
+| --- | --- | --- | --- |
+| Direct fixture | 35.4 / 49.2 ms | 151.4 / 168.3 ms | 60.4 |
+| Through the gateway | 48.7 / 51.1 ms | 166.5 / 169.7 ms | 60.2 |
+
+![Measured direct and gateway stream timings on localhost](benchmarks/sample/gateway-benchmark.png)
+
+The measurement represents transport and gateway behavior against a deterministic synthetic fixture. Model inference and model token throughput are outside this run. [Reproduce the loopback sample or benchmark a live endpoint](benchmarks/README.md).
+
+## Next steps
 
 Use the same prompt, warmed model, client settings, model ID, backend version, and hardware to compare real providers. For streaming chat, record time to first visible content, end-to-end duration, generated-token throughput when token counts are available, and the request error rate. For embedding and reranking, compare latency and items per second separately.
 

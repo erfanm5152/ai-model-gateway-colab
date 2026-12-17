@@ -1,0 +1,769 @@
+{
+  "workload": "Deterministic SSE fixture over real loopback HTTP. No model inference.",
+  "notebook_router_cell_zero_based": 18,
+  "fixture": {
+    "content_fragments_per_success": 8,
+    "configured_first_content_delay_ms": 30.0,
+    "configured_inter_fragment_delay_ms": 10.0
+  },
+  "runs": {
+    "direct": {
+      "timestamp_utc": "2026-12-17T08:30:46.514866+00:00",
+      "workload": "synthetic SSE loopback",
+      "backend": "direct fixture",
+      "model": "loopback-fixture",
+      "hardware": "Intel Core i5-10210U, Windows, CPU only",
+      "runtime": {
+        "machine": "AMD64",
+        "os": "Windows",
+        "logical_cpus": 8,
+        "python": "3.13.9",
+        "httpx": "0.28.1"
+      },
+      "settings": {
+        "prompt_id": "polarized-glare-v1",
+        "prompt": "Explain why polarizing sunglasses can reduce glare from water in two short sentences.",
+        "temperature": 0,
+        "max_tokens": 64,
+        "request_usage": false,
+        "timeout_seconds": 10,
+        "measured_requests": 30,
+        "warmup_requests": 5,
+        "warmup_errors": 0,
+        "concurrency": 1
+      },
+      "summary": {
+        "requests": 30,
+        "successes": 30,
+        "error_rate": 0.0,
+        "errors": {},
+        "first_content_ms": {
+          "n": 30,
+          "median": 35.39710000040941,
+          "p95": 49.18598002695944
+        },
+        "end_to_end_ms": {
+          "n": 30,
+          "median": 151.38705002027564,
+          "p95": 168.27010999259073
+        },
+        "content_chunks_per_second": {
+          "n": 30,
+          "median": 60.426015998317396,
+          "p95": 61.93939055015848
+        }
+      },
+      "requests": [
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 32.73729997454211,
+          "end_to_end_ms": 150.93699999852106,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.690343550825034,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.905499977990985,
+          "end_to_end_ms": 167.34139999607578,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.58273361219491,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.30450001079589,
+          "end_to_end_ms": 166.29899997496977,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.13935343875726,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 33.711800002492964,
+          "end_to_end_ms": 150.46949998941272,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.479132972433305,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.39830000512302,
+          "end_to_end_ms": 168.01259998464957,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.49795625561474,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 34.05359998578206,
+          "end_to_end_ms": 150.8742999867536,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.364758374918054,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 32.40600001299754,
+          "end_to_end_ms": 146.17620001081377,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.89152889263056,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 33.6148000205867,
+          "end_to_end_ms": 149.2177000036463,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.863902220842874,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 46.126100001856685,
+          "end_to_end_ms": 167.9977999883704,
+          "content_chunks": 8,
+          "content_chunks_per_second": 57.84851458853094,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.03799999738112,
+          "end_to_end_ms": 167.55370004102588,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.52370829337363,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.27360000833869,
+          "end_to_end_ms": 165.98270001122728,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.41155401868243,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 34.87710002809763,
+          "end_to_end_ms": 149.77570000337437,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.29022938720845,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.157600034959614,
+          "end_to_end_ms": 166.59610002534464,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.00085716562061,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 34.24850001465529,
+          "end_to_end_ms": 146.8303999863565,
+          "content_chunks": 8,
+          "content_chunks_per_second": 63.30596405949028,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 36.51230002287775,
+          "end_to_end_ms": 152.69369998713955,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.670408001667035,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 36.55879996949807,
+          "end_to_end_ms": 150.10159998200834,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.97855008813586,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.222500015981495,
+          "end_to_end_ms": 168.48079999908805,
+          "content_chunks": 8,
+          "content_chunks_per_second": 58.63201458901223,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 33.09770004125312,
+          "end_to_end_ms": 147.8110000025481,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.25274106855578,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 37.3750000144355,
+          "end_to_end_ms": 151.3050000066869,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.746799338679864,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 33.5526000126265,
+          "end_to_end_ms": 151.42170002218336,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.81592078131615,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.209200020413846,
+          "end_to_end_ms": 165.1924999896437,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.94810879707866,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.0591999841854,
+          "end_to_end_ms": 165.69739999249578,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.38340008688036,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 34.23739998834208,
+          "end_to_end_ms": 150.85889998590574,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.52556944874565,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.62830002093688,
+          "end_to_end_ms": 168.48320001736283,
+          "content_chunks": 8,
+          "content_chunks_per_second": 58.74982061370711,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 33.7452000239864,
+          "end_to_end_ms": 162.2998000239022,
+          "content_chunks": 8,
+          "content_chunks_per_second": 54.7599713924737,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 35.618600028101355,
+          "end_to_end_ms": 152.03880000626668,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.468631909754436,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 33.578299975488335,
+          "end_to_end_ms": 149.62839998770505,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.58796287962174,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 35.175599972717464,
+          "end_to_end_ms": 149.56940000411123,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.43050584791198,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 33.13489997526631,
+          "end_to_end_ms": 151.35240001836792,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.661192594311,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 33.3282999927178,
+          "end_to_end_ms": 148.0413000099361,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.28250269267461,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        }
+      ]
+    },
+    "via_gateway": {
+      "timestamp_utc": "2026-12-17T08:30:52.678699+00:00",
+      "workload": "synthetic SSE loopback",
+      "backend": "notebook router",
+      "model": "loopback-fixture",
+      "hardware": "Intel Core i5-10210U, Windows, CPU only",
+      "runtime": {
+        "machine": "AMD64",
+        "os": "Windows",
+        "logical_cpus": 8,
+        "python": "3.13.9",
+        "httpx": "0.28.1"
+      },
+      "settings": {
+        "prompt_id": "polarized-glare-v1",
+        "prompt": "Explain why polarizing sunglasses can reduce glare from water in two short sentences.",
+        "temperature": 0,
+        "max_tokens": 64,
+        "request_usage": false,
+        "timeout_seconds": 10,
+        "measured_requests": 30,
+        "warmup_requests": 5,
+        "warmup_errors": 0,
+        "concurrency": 1
+      },
+      "summary": {
+        "requests": 30,
+        "successes": 30,
+        "error_rate": 0.0,
+        "errors": {},
+        "first_content_ms": {
+          "n": 30,
+          "median": 48.69120000512339,
+          "p95": 51.05262996221427
+        },
+        "end_to_end_ms": {
+          "n": 30,
+          "median": 166.5163999714423,
+          "p95": 169.68430499255192
+        },
+        "content_chunks_per_second": {
+          "n": 30,
+          "median": 60.207177340827464,
+          "p95": 61.37107579006027
+        }
+      },
+      "requests": [
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.924899951089174,
+          "end_to_end_ms": 163.67449995595962,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.46885987027405,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 35.03150003962219,
+          "end_to_end_ms": 150.91989998472854,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.0481443159962,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 50.47259997809306,
+          "end_to_end_ms": 166.96869995212182,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.502080832879614,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.65640004957095,
+          "end_to_end_ms": 168.36870001861826,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.66246389564315,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.90739999245852,
+          "end_to_end_ms": 164.9296999676153,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.85406067113869,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.68260001624003,
+          "end_to_end_ms": 166.80920001817867,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.2433486974312,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 65.24840003112331,
+          "end_to_end_ms": 184.32529998244718,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.18765787078187,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.70340001070872,
+          "end_to_end_ms": 166.4157999912277,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.8954055233795,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.862599989864975,
+          "end_to_end_ms": 166.77959996741265,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.438246352283954,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.4019999965094,
+          "end_to_end_ms": 166.1348000052385,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.62678743737855,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.678999999538064,
+          "end_to_end_ms": 164.8245999822393,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.59462369568374,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 35.613899992313236,
+          "end_to_end_ms": 152.02189999399707,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.771010484397046,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 46.37400002684444,
+          "end_to_end_ms": 167.49760002130643,
+          "content_chunks": 8,
+          "content_chunks_per_second": 58.36888973352444,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.61689999233931,
+          "end_to_end_ms": 163.80360000766814,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.25156191424342,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 51.30489997100085,
+          "end_to_end_ms": 169.09189999569207,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.150272574541184,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.71870000008494,
+          "end_to_end_ms": 165.22349999286234,
+          "content_chunks": 8,
+          "content_chunks_per_second": 61.00590013523923,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 50.56219996185973,
+          "end_to_end_ms": 166.75799997756258,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.76378339530786,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 50.744299951475114,
+          "end_to_end_ms": 170.1689999899827,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.5259860574596,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.12679999647662,
+          "end_to_end_ms": 165.66160001093522,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.60932051651873,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.44739999296144,
+          "end_to_end_ms": 166.24950000550598,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.50964054338222,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.16709995409474,
+          "end_to_end_ms": 167.09939995780587,
+          "content_chunks": 8,
+          "content_chunks_per_second": 58.800898474986695,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.75959998369217,
+          "end_to_end_ms": 166.49669996695593,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.38358144925076,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.32830000668764,
+          "end_to_end_ms": 166.84630000963807,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.913860991853035,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.34869998740032,
+          "end_to_end_ms": 165.57999997166917,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.547086172551026,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 46.236999973189086,
+          "end_to_end_ms": 168.0845000082627,
+          "content_chunks": 8,
+          "content_chunks_per_second": 58.330757040877195,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.36119997687638,
+          "end_to_end_ms": 164.6519000059925,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.58418733254574,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.53289998229593,
+          "end_to_end_ms": 166.53609997592866,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.374702650128896,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 49.21129997819662,
+          "end_to_end_ms": 166.92459996556863,
+          "content_chunks": 8,
+          "content_chunks_per_second": 60.171005984223726,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 47.67980001633987,
+          "end_to_end_ms": 167.08179999841377,
+          "content_chunks": 8,
+          "content_chunks_per_second": 59.34999881257149,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        },
+        {
+          "ok": true,
+          "error": null,
+          "http_status": 200,
+          "first_content_ms": 48.74419997213408,
+          "end_to_end_ms": 160.0161999813281,
+          "content_chunks": 8,
+          "content_chunks_per_second": 63.38690733069715,
+          "reported_completion_tokens": null,
+          "reported_tokens_per_second_end_to_end": null
+        }
+      ]
+    }
+  }
+}
