@@ -70,6 +70,15 @@ def test_defaults_are_english_local_and_single_model(configuration):
     assert [model["role"] for model in router_models if model["enabled"]] == ["embedding"]
 
 
+def test_tunnel_cell_uses_the_nginx_listener_when_cloudflare_is_disabled(configuration, capsys):
+    configuration["GATEWAY_PORT"] = 28015
+    source = read_cell("def start_quick_tunnel(")
+    exec(compile(source, "Cloudflare tunnel cell", "exec"), configuration)
+    assert configuration["CLOUDFLARE_PROCESS"] is None
+    assert configuration["PUBLIC_URL"] == "http://127.0.0.1:28015"
+    assert "Local URL: http://127.0.0.1:28015" in capsys.readouterr().out
+
+
 def test_tunnel_requires_gateway_auth_and_configuration(configuration):
     validate = configuration["_validate_configuration_state"]
     errors, _ = validate(cloudflare_enabled=True, cloudflare_mode="quick", use_api_key=False)
