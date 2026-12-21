@@ -123,3 +123,7 @@ The measurement represents transport and gateway behavior against a deterministi
 Use the same prompt, warmed model, client settings, model ID, backend version, and hardware to compare real providers. For streaming chat, record time to first visible content, end-to-end duration, generated-token throughput when token counts are available, and the request error rate. For embedding and reranking, compare latency and items per second separately.
 
 Repeat the live test matrix across Colab runtimes before comparing providers under the same workload. Record the model, backend version, and runtime metadata with each measurement.
+
+## License
+
+The original gateway code, notebooks, tests, and benchmark tooling are licensed under the [MIT License](LICENSE). External dependencies and model weights follow their respective licenses.
